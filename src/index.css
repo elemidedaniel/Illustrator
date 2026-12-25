@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #121214;
+  --color-mute: #63636b;
+  --color-line: #e8e8ec;
+  --color-accent: #2436c9;
+  --font-display: 'Bodoni Moda', Didot, Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2 { @apply font-display font-normal; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+}
+
+/* Faint drawing-paper grid behind the page openers. */
+.drafting {
+  background-image: linear-gradient(to right, #f4f4f7 1px, transparent 1px), linear-gradient(to bottom, #f4f4f7 1px, transparent 1px);
+  background-size: 32px 32px;
+}
